@@ -31,10 +31,56 @@ class NextcomControllerPanel extends StatelessWidget {
         decoration: const BoxDecoration(color: Colors.white, border: Border(top: BorderSide(color: Color(0xFFDCE5ED)))),
         child: Wrap(alignment: WrapAlignment.spaceBetween, crossAxisAlignment: WrapCrossAlignment.center,
           spacing: 20, runSpacing: 4, children: [
-            const Text('El equipo remoto debe autorizar la conexión.',
+            const Text('Acceso autorizado por el equipo o por su contraseña permanente.',
               style: TextStyle(fontFamily: 'Manrope', fontSize: 12, color: Color(0xFF587186))),
             status,
           ])),
     ]),
   );
+}
+
+/// Uses the real connection controls supplied by ConnectionPage. Instructions
+/// never change settings on an unrelated remote computer.
+class NextcomConnectionHeader extends StatelessWidget {
+  const NextcomConnectionHeader({super.key, required this.connection});
+  final Widget connection;
+
+  Widget guide(BuildContext context, {bool compact = false}) {
+    const content = Padding(
+      padding: EdgeInsets.fromLTRB(18, 0, 18, 16),
+      child: Text(
+        '1. En el equipo remoto, abrí «Configurar acceso desatendido».\n\n'
+        '2. Habilitá el acceso y definí su contraseña permanente.\n\n'
+        '3. Conectate desde aquí, marcá «Recordar contraseña» y agregá el equipo a Favoritos.',
+        style: TextStyle(fontSize: 13, color: Color(0xFF587186), height: 1.4)),
+    );
+    return Container(
+      decoration: BoxDecoration(color: Colors.white,
+        border: Border.all(color: const Color(0xFFDCE5ED)),
+        borderRadius: BorderRadius.circular(13)),
+      child: compact ? const ExpansionTile(
+        leading: Icon(Icons.lock_clock_outlined, color: Color(0xFF0061AD)),
+        title: Text('Acceso desatendido', style: TextStyle(fontWeight: FontWeight.w600)),
+        children: [content],
+      ) : const Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+        ListTile(leading: Icon(Icons.lock_clock_outlined, color: Color(0xFF0061AD)),
+          title: Text('Acceso desatendido', style: TextStyle(fontWeight: FontWeight.w600))),
+        content,
+      ]),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) => LayoutBuilder(builder: (context, constraints) {
+    if (constraints.maxWidth < 740) {
+      return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+        connection, const SizedBox(height: 12), guide(context, compact: true),
+      ]);
+    }
+    return Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+      Expanded(flex: 5, child: connection),
+      const SizedBox(width: 18),
+      Expanded(flex: 5, child: guide(context)),
+    ]);
+  });
 }

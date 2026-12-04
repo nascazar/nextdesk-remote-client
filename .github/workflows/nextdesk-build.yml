@@ -33,7 +33,7 @@ env:
   FLUTTER_WINDOWS_ARM_VERSION: "3.44.0"
   # for arm64 linux because official Dart SDK does not work
   FLUTTER_ELINUX_VERSION: "3.16.9"
-  TAG_NAME: "${{ inputs.edition == 'controller' && 'nextcom-remote-controller-v1.0.0' || 'nextdesk-remote-v1.6.4' }}"
+  TAG_NAME: "${{ inputs.edition == 'controller' && 'nextcom-remote-controller-v1.1.0' || 'nextdesk-remote-v1.7.0' }}"
   PRODUCT_EXE: "${{ inputs.edition == 'controller' && 'NextcomRemoteController' || 'NextDeskRemote' }}"
   VCPKG_BINARY_SOURCES: "clear;x-gha,readwrite"
   # vcpkg version: 2025.08.27
@@ -44,7 +44,7 @@ env:
   # 2. Update the `VCPKG_COMMIT_ID` in `ci.yml` and `playground.yml`.
   VCPKG_COMMIT_ID: "120deac3062162151622ca4860575a33844ba10b"
   ARMV7_VCPKG_COMMIT_ID: "6f29f12e82a8293156836ad81cc9bf5af41fe836" # 2025.01.13, got "/opt/artifacts/vcpkg/vcpkg: No such file or directory" with latest version
-  VERSION: "${{ inputs.edition == 'controller' && '1.0.0' || '1.6.4' }}"
+  VERSION: "${{ inputs.edition == 'controller' && '1.1.0' || '1.7.0' }}"
   NDK_VERSION: "r28c"
   #signing keys env variable checks
   ANDROID_SIGNING_KEY: "${{ secrets.ANDROID_SIGNING_KEY }}"
@@ -243,7 +243,7 @@ jobs:
           try {
             flutter pub get
             if ($LASTEXITCODE -ne 0) { throw "Flutter dependencies failed" }
-            flutter analyze --no-fatal-infos --no-fatal-warnings lib/desktop/pages/connection_page.dart lib/desktop/pages/desktop_home_page.dart lib/desktop/widgets/nextcom_controller_panel.dart
+            flutter analyze --no-fatal-infos --no-fatal-warnings lib/desktop/pages/connection_page.dart lib/desktop/pages/desktop_home_page.dart lib/desktop/pages/desktop_setting_page.dart lib/desktop/widgets/nextcom_controller_panel.dart lib/desktop/widgets/nextcom_unattended_access.dart
             if ($LASTEXITCODE -ne 0) { throw "Controller integration typecheck failed" }
           } finally { Pop-Location }
 

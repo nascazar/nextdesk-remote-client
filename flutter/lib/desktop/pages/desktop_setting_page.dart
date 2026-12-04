@@ -26,6 +26,7 @@ import 'package:url_launcher/url_launcher_string.dart';
 
 import '../../common/widgets/dialog.dart';
 import '../../common/widgets/login.dart';
+import '../widgets/nextcom_unattended_access.dart';
 
 const double _kTabWidth = 200;
 const double _kTabHeight = 42;
@@ -67,7 +68,7 @@ class DesktopSettingPage extends StatefulWidget {
     SettingsTabKey.general,
     if (!isWeb &&
         !bind.isOutgoingOnly() &&
-        !bind.isDisableSettings() &&
+        (!bind.isDisableSettings() || bind.isIncomingOnly()) &&
         bind.mainGetBuildinOption(key: kOptionHideSecuritySetting) != 'Y')
       SettingsTabKey.safety,
     if (!bind.isDisableSettings() &&
@@ -881,6 +882,62 @@ class _SafetyState extends State<_Safety> with AutomaticKeepAliveClientMixin {
   bool get wantKeepAlive => true;
   bool locked = bind.mainIsInstalled();
   final scrollController = ScrollController();
+  bool unattendedSaving = false;
+
+  Future<void> setUnattendedAccess(bool enabled) async {
+    if (locked) return;
+    Future<void> apply() async {
+      if (unattendedSaving) return;
+      if (mounted) setState(() => unattendedSaving = true);
+      try {
+        // A permanent password is acknowledged by the native service before
+        // this callback runs. Never enable unattended access on a failed save.
+        await configureNextcomUnattendedAccess(
+          enabled: enabled,
+          hasPermanentPassword: () async =>
+            await bind.mainGetCommon(key: 'permanent-password-set') == 'true',
+          setOption: (key, value) => bind.mainSetOption(key: key, value: value),
+          getOption: (key) => bind.mainGetOption(key: key),
+        );
+        await gFFI.serverModel.updatePasswordModel();
+        showToast(enabled ? 'Acceso desatendido habilitado.' : 'Se requiere aceptación en el equipo remoto.');
+      } catch (_) {
+        showToast('No se pudo aplicar el cambio. Revisá la configuración antes de volver a intentar.');
+      } finally {
+        if (mounted) setState(() => unattendedSaving = false);
+      }
+    }
+    if (enabled) {
+      setPasswordDialog(notEmptyCallback: () { unawaited(apply()); });
+    } else {
+      await apply();
+    }
+  }
+
+  Widget unattendedAccess() => ChangeNotifierProvider.value(
+    value: gFFI.serverModel,
+    child: Consumer<ServerModel>(builder: (context, model, _) {
+      final enabled = model.approveMode == 'password' &&
+          model.verificationMethod == kUsePermanentPassword;
+      return _Card(title: 'Acceso desatendido', children: [
+        SwitchListTile(
+          contentPadding: const EdgeInsets.symmetric(horizontal: 15),
+          title: const Text('Permitir acceso con contraseña permanente'),
+          subtitle: Text(enabled
+            ? 'Habilitado. No se solicita aceptación en cada conexión.'
+            : 'Desactivado. La conexión requiere aceptación en este equipo.'),
+          value: enabled,
+          onChanged: locked || unattendedSaving ? null : setUnattendedAccess,
+        ),
+        const Padding(padding: EdgeInsets.fromLTRB(15, 0, 15, 14), child: Text(
+          'Al habilitarlo, definí una contraseña para este equipo. En tu controlador, '
+          'marcá «Recordar contraseña» y guardalo en Favoritos. '
+          'El equipo debe permanecer encendido y Nextcom Remote en ejecución. '
+          'Podés desactivar este acceso desde aquí.',
+          style: TextStyle(fontSize: 13))),
+      ]);
+    }),
+  );
 
   @override
   Widget build(BuildContext context) {
@@ -896,6 +953,7 @@ class _SafetyState extends State<_Safety> with AutomaticKeepAliveClientMixin {
             preventMouseKeyBuilder(
               block: locked,
               child: Column(children: [
+                if (bind.isIncomingOnly()) unattendedAccess(),
                 permissions(context),
                 password(context),
                 _Card(title: '2FA', children: [tfa()]),

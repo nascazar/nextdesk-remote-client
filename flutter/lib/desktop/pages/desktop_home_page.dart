@@ -112,6 +112,14 @@ class _DesktopHomePageState extends State<DesktopHomePage>
                 model.approveMode == 'click' ? const SizedBox.shrink() :
                   buildPasswordBoard2(context, model)),
             ),
+            Padding(
+              padding: const EdgeInsets.symmetric(vertical: 8),
+              child: OutlinedButton.icon(
+                icon: const Icon(Icons.lock_clock_outlined, size: 19),
+                label: const Text('Configurar acceso desatendido'),
+                onPressed: () => DesktopSettingPage.switch2page(SettingsTabKey.safety),
+              ),
+            ),
             Obx(() => buildHelpCards(stateGlobal.updateUrl.value)),
             buildPluginEntry(),
           ]),

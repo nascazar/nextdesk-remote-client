@@ -10,7 +10,6 @@ void main() {
   testWidgets('Controller shows direct connection and history without a case form', (tester) async {
     tester.view.devicePixelRatio = 1;
     final semantics = tester.ensureSemantics();
-    addTearDown(semantics.dispose);
     addTearDown(tester.view.resetDevicePixelRatio);
     addTearDown(tester.view.resetPhysicalSize);
     var connects = 0;
@@ -66,5 +65,6 @@ void main() {
       }
     }
     expect(connects, 3);
+    semantics.dispose();
   });
 }

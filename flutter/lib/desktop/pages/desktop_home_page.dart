@@ -112,6 +112,14 @@ class _DesktopHomePageState extends State<DesktopHomePage>
                 model.approveMode == 'click' ? const SizedBox.shrink() :
                   buildPasswordBoard2(context, model)),
             ),
+            Padding(
+              padding: const EdgeInsets.symmetric(vertical: 8),
+              child: OutlinedButton.icon(
+                icon: const Icon(Icons.lock_clock_outlined, size: 19),
+                label: const Text('Configurar acceso desatendido'),
+                onPressed: () => DesktopSettingPage.switch2page(SettingsTabKey.safety),
+              ),
+            ),
             Obx(() => buildHelpCards(stateGlobal.updateUrl.value)),
             buildPluginEntry(),
           ]),
@@ -336,6 +344,14 @@ class _DesktopHomePageState extends State<DesktopHomePage>
     final showOneTime = model.approveMode != 'click' &&
         model.verificationMethod != kUsePermanentPassword;
     if (bind.isIncomingOnly()) {
+      if (!showOneTime) {
+        return const Padding(
+          padding: EdgeInsets.symmetric(vertical: 8),
+          child: Text('Este equipo usa una contraseña permanente. '
+            'Podés administrarla desde Configurar acceso desatendido.',
+            style: TextStyle(fontSize: 13, color: Color(0xFF647587))),
+        );
+      }
       return NextDeskPasswordField(
         password: model.serverPasswd,
         label: translate('One-time Password'),

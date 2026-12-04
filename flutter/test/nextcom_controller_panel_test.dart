@@ -24,8 +24,13 @@ void main() {
           status: const Text('Solo conexiones salientes'),
           connections: Column(children: [
             const SizedBox(height: 20),
-            const TextField(decoration: InputDecoration(labelText: 'ID del equipo remoto')),
-            ElevatedButton(onPressed: () => connects++, child: const Text('Conectar')),
+            NextcomConnectionHeader(connection: Padding(
+              padding: const EdgeInsets.all(18),
+              child: Column(children: [
+                const TextField(decoration: InputDecoration(labelText: 'ID del equipo remoto')),
+                ElevatedButton(onPressed: () => connects++, child: const Text('Conectar')),
+              ]),
+            )),
             const Text('Recientes · Favoritos'),
           ]),
         ),
@@ -33,6 +38,15 @@ void main() {
       await tester.pumpAndSettle();
       expect(find.text('NEXTCOM'), findsOneWidget);
       expect(find.text('Controlador remoto'), findsOneWidget);
+      expect(find.text('Acceso desatendido'), findsOneWidget);
+      if (size.width < 780) {
+        await tester.tap(find.text('Acceso desatendido'));
+        await tester.pumpAndSettle();
+        expect(find.text('Configurar acceso desatendido'), findsOneWidget);
+        expect(tester.takeException(), isNull);
+        await tester.tap(find.text('Cerrar'));
+        await tester.pumpAndSettle();
+      }
       expect(find.textContaining('caso'), findsNothing);
       await tester.tap(find.text('Conectar'));
       await tester.pumpAndSettle();

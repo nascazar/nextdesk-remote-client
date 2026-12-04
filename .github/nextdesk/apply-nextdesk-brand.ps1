@@ -10,6 +10,12 @@ function Replace-Required([string]$Path, [string]$Old, [string]$New) {
 Replace-Required "libs/hbb_common/src/config.rs" 'RwLock::new("RustDesk".to_owned())' 'RwLock::new("NextDeskRemote".to_owned())'
 Replace-Required "libs/hbb_common/src/config.rs" 'pub const RENDEZVOUS_SERVERS: &[&str] = &["rs-ny.rustdesk.com"];' 'pub const RENDEZVOUS_SERVERS: &[&str] = &["164.68.96.241"];'
 Replace-Required "libs/hbb_common/src/config.rs" 'pub const RS_PUB_KEY: &str = "OeVuKk5nlHiXp+APNn0Y3pC1Iwpwn44JGqrQCsWqmBw=";' 'pub const RS_PUB_KEY: &str = "8yB4E2Ze4p2FFp2HIuDTN4pkZKqCgFcKAIcabJLpwYA=";'
+Replace-Required "libs/hbb_common/src/config.rs" 'pub static ref DEFAULT_SETTINGS: RwLock<HashMap<String, String>> = Default::default();' @'
+pub static ref DEFAULT_SETTINGS: RwLock<HashMap<String, String>> = RwLock::new(HashMap::from([
+        ("approve-mode".to_owned(), "click".to_owned()),
+        ("verification-method".to_owned(), "use-temporary-password".to_owned()),
+    ]));
+'@
 Replace-Required "libs/hbb_common/src/config.rs" 'pub static ref BUILTIN_SETTINGS: RwLock<HashMap<String, String>> = Default::default();' @'
 pub static ref BUILTIN_SETTINGS: RwLock<HashMap<String, String>> = RwLock::new(HashMap::from([
         ("incoming-only".to_owned(), "Y".to_owned()),

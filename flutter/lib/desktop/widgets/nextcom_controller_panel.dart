@@ -58,10 +58,16 @@ class NextcomConnectionHeader extends StatelessWidget {
       decoration: BoxDecoration(color: Colors.white,
         border: Border.all(color: const Color(0xFFDCE5ED)),
         borderRadius: BorderRadius.circular(13)),
-      child: compact ? const ExpansionTile(
-        leading: Icon(Icons.lock_clock_outlined, color: Color(0xFF0061AD)),
-        title: Text('Acceso desatendido', style: TextStyle(fontFamily: 'Manrope', fontWeight: FontWeight.w600)),
-        children: [content],
+      child: compact ? ListTile(
+        leading: const Icon(Icons.lock_clock_outlined, color: Color(0xFF0061AD)),
+        title: const Text('Acceso desatendido', style: TextStyle(fontFamily: 'Manrope', fontWeight: FontWeight.w600)),
+        trailing: const Icon(Icons.chevron_right),
+        onTap: () => showDialog<void>(context: context, builder: (dialogContext) => AlertDialog(
+          title: const Text('Configurar acceso desatendido'),
+          content: const SingleChildScrollView(child: content),
+          actions: [TextButton(onPressed: () => Navigator.of(dialogContext).pop(),
+            child: const Text('Cerrar'))],
+        )),
       ) : const Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
         ListTile(leading: Icon(Icons.lock_clock_outlined, color: Color(0xFF0061AD)),
           title: Text('Acceso desatendido', style: TextStyle(fontFamily: 'Manrope', fontWeight: FontWeight.w600))),

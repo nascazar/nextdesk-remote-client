@@ -10,7 +10,7 @@ Versión actual: **1.1.0**, independiente del cliente receptor **1.7.0**. Para c
 
 El receptor incorpora «Configurar acceso desatendido» en su portada. En Seguridad, desbloqueá los ajustes cuando corresponda y habilitá el acceso con contraseña permanente. El guardado de la contraseña debe ser confirmado por el servicio nativo antes de cambiar la aprobación a contraseña. Al desactivarlo vuelve a exigir aceptación local. No se modifica automáticamente ningún equipo instalado. El receptor debe permanecer en ejecución; para recibir conexiones después de reiniciar sin iniciar manualmente la app, instalá el receptor y su servicio mediante el procedimiento normal de Windows.
 
-En el controlador, conectate una vez con esa contraseña, marcá «Recordar contraseña» y agregá el equipo a Favoritos. Cambiar la contraseña en el receptor invalida la recordada. La guía ocupa el espacio superior junto al ID; en ventanas pequeñas se puede desplegar.
+En el controlador, conectate una vez con esa contraseña, marcá «Recordar contraseña» y agregá el equipo a Favoritos. Cambiar la contraseña en el receptor invalida la recordada. La guía ocupa el espacio superior junto al ID; en ventanas pequeñas se abre en un cuadro aparte para conservar el espacio de la lista de equipos.
 
 Los recientes y favoritos se conservan en el perfil local de Windows. No son un registro centralizado de auditoría ni una medición fiable de duración. Las credenciales no se envían a NextDesk. No se agregan cuentas ni servicios en este repositorio para esta edición.
 

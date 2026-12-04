@@ -39,6 +39,14 @@ void main() {
       expect(find.text('NEXTCOM'), findsOneWidget);
       expect(find.text('Controlador remoto'), findsOneWidget);
       expect(find.text('Acceso desatendido'), findsOneWidget);
+      if (size.width < 780) {
+        await tester.tap(find.text('Acceso desatendido'));
+        await tester.pumpAndSettle();
+        expect(find.text('Configurar acceso desatendido'), findsOneWidget);
+        expect(tester.takeException(), isNull);
+        await tester.tap(find.text('Cerrar'));
+        await tester.pumpAndSettle();
+      }
       expect(find.textContaining('caso'), findsNothing);
       await tester.tap(find.text('Conectar'));
       await tester.pumpAndSettle();

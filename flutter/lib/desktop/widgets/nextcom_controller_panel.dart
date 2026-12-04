@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 
 /// Presentation only. Connections, consent and peer history stay in the native engine.
 class NextcomControllerPanel extends StatelessWidget {
@@ -15,8 +16,14 @@ class NextcomControllerPanel extends StatelessWidget {
         decoration: const BoxDecoration(gradient: LinearGradient(
           colors: [Color(0xFF091E36), Color(0xFF103E59)])),
         child: Wrap(spacing: 26, runSpacing: 14, crossAxisAlignment: WrapCrossAlignment.center, children: [
-          const Text('NEXTCOM', style: TextStyle(fontFamily: 'Manrope', fontSize: 28,
-            fontWeight: FontWeight.w700, color: Colors.white, letterSpacing: -1)),
+          Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
+            SvgPicture.asset('assets/nextdesk-wordmark-white.svg',
+              width: 180, height: 35, semanticsLabel: 'NextDesk'),
+            const SizedBox(height: 7),
+            const Text('Desarrollado por\nNextcom de Costa Rica',
+              style: TextStyle(fontFamily: 'Manrope', fontSize: 11,
+                height: 1.3, color: Color(0xFFBED3E2))),
+          ]),
           Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
             const Text('Controlador remoto', style: TextStyle(fontFamily: 'Manrope',
               fontSize: 22, fontWeight: FontWeight.w700, color: Colors.white)),

@@ -9,6 +9,8 @@ import '../lib/desktop/widgets/nextcom_controller_panel.dart';
 void main() {
   testWidgets('Controller shows direct connection and history without a case form', (tester) async {
     tester.view.devicePixelRatio = 1;
+    final semantics = tester.ensureSemantics();
+    addTearDown(semantics.dispose);
     addTearDown(tester.view.resetDevicePixelRatio);
     addTearDown(tester.view.resetPhysicalSize);
     var connects = 0;
@@ -36,7 +38,8 @@ void main() {
         ),
       ))));
       await tester.pumpAndSettle();
-      expect(find.text('NEXTCOM'), findsOneWidget);
+      expect(find.bySemanticsLabel('NextDesk'), findsOneWidget);
+      expect(find.text('Desarrollado por\nNextcom de Costa Rica'), findsOneWidget);
       expect(find.text('Controlador remoto'), findsOneWidget);
       expect(find.text('Acceso desatendido'), findsOneWidget);
       if (size.width < 780) {

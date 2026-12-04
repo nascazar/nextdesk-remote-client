@@ -52,7 +52,7 @@ class NextcomConnectionHeader extends StatelessWidget {
         '1. En el equipo remoto, abrí «Configurar acceso desatendido».\n\n'
         '2. Habilitá el acceso y definí su contraseña permanente.\n\n'
         '3. Conectate desde aquí, marcá «Recordar contraseña» y agregá el equipo a Favoritos.',
-        style: TextStyle(fontSize: 13, color: Color(0xFF587186), height: 1.4)),
+        style: TextStyle(fontFamily: 'Manrope', fontSize: 13, color: Color(0xFF587186), height: 1.4)),
     );
     return Container(
       decoration: BoxDecoration(color: Colors.white,
@@ -60,11 +60,11 @@ class NextcomConnectionHeader extends StatelessWidget {
         borderRadius: BorderRadius.circular(13)),
       child: compact ? const ExpansionTile(
         leading: Icon(Icons.lock_clock_outlined, color: Color(0xFF0061AD)),
-        title: Text('Acceso desatendido', style: TextStyle(fontWeight: FontWeight.w600)),
+        title: Text('Acceso desatendido', style: TextStyle(fontFamily: 'Manrope', fontWeight: FontWeight.w600)),
         children: [content],
       ) : const Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
         ListTile(leading: Icon(Icons.lock_clock_outlined, color: Color(0xFF0061AD)),
-          title: Text('Acceso desatendido', style: TextStyle(fontWeight: FontWeight.w600))),
+          title: Text('Acceso desatendido', style: TextStyle(fontFamily: 'Manrope', fontWeight: FontWeight.w600))),
         content,
       ]),
     );

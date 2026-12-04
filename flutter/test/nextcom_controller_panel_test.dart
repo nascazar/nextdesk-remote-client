@@ -2,6 +2,7 @@ import 'dart:io';
 import 'dart:ui' as ui;
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import '../lib/desktop/widgets/nextcom_controller_panel.dart';
 
@@ -11,6 +12,10 @@ void main() {
     addTearDown(tester.view.resetDevicePixelRatio);
     addTearDown(tester.view.resetPhysicalSize);
     var connects = 0;
+    await (FontLoader('Manrope')
+      ..addFont(rootBundle.load('assets/Manrope-Regular.ttf'))
+      ..addFont(rootBundle.load('assets/Manrope-Semibold.ttf'))
+      ..addFont(rootBundle.load('assets/Manrope-Bold.ttf'))).load();
     for (final size in [const Size(1100, 760), const Size(720, 580), const Size(420, 640)]) {
       tester.view.physicalSize = size;
       await tester.pumpWidget(MaterialApp(home: Scaffold(body: RepaintBoundary(
@@ -30,6 +35,7 @@ void main() {
       expect(find.text('Controlador remoto'), findsOneWidget);
       expect(find.textContaining('caso'), findsNothing);
       await tester.tap(find.text('Conectar'));
+      await tester.pumpAndSettle();
       expect(tester.takeException(), isNull);
       if (size.width == 1100) {
         final boundary = tester.renderObject<RenderRepaintBoundary>(find.byKey(const ValueKey('controller-capture')));

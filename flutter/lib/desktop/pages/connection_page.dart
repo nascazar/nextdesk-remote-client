@@ -332,6 +332,10 @@ class _ConnectionPageState extends State<ConnectionPage>
       bool isViewCamera = false,
       bool isTerminal = false}) {
     var id = _idController.id;
+    if (bind.isOutgoingOnly() && !RegExp(r'^\d{9}$').hasMatch(id.replaceAll(' ', ''))) {
+      showToast('Ingresá el ID de 9 dígitos del equipo remoto.');
+      return;
+    }
     connect(context, id,
         isFileTransfer: isFileTransfer,
         isViewCamera: isViewCamera,

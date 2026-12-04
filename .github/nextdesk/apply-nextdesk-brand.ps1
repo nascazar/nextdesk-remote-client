@@ -1,3 +1,4 @@
+param([ValidateSet('client','controller')][string]$Edition = 'client')
 $ErrorActionPreference = "Stop"
 
 function Replace-Required([string]$Path, [string]$Old, [string]$New) {
@@ -36,3 +37,4 @@ Copy-Item -LiteralPath ".github/nextdesk/nextdesk_logo.png" -Destination "flutte
 Copy-Item -LiteralPath ".github/nextdesk/nextdesk_logo.png" -Destination "flutter/assets/logo_light.png" -Force
 Copy-Item -LiteralPath ".github/nextdesk/nextdesk_logo.png" -Destination "flutter/assets/logo_dark.png" -Force
 Write-Host "NextDesk branding and private server configuration applied."
+if ($Edition -eq 'controller') { & "$PSScriptRoot/apply-controller-brand.ps1" }

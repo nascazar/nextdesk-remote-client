@@ -26,6 +26,7 @@ import 'package:window_manager/window_manager.dart';
 import 'package:window_size/window_size.dart' as window_size;
 import '../widgets/button.dart';
 import '../widgets/nextdesk_home_panel.dart';
+import '../widgets/nextcom_controller_panel.dart';
 
 class DesktopHomePage extends StatefulWidget {
   const DesktopHomePage({Key? key}) : super(key: key);
@@ -64,6 +65,10 @@ class _DesktopHomePageState extends State<DesktopHomePage>
   @override
   Widget build(BuildContext context) {
     super.build(context);
+    if (bind.isOutgoingOnly()) {
+      return _buildBlock(child: NextcomControllerPanel(
+        connections: const ConnectionPage(), status: const Text('Solo conexiones salientes')));
+    }
     final isIncomingOnly = bind.isIncomingOnly();
     if (isIncomingOnly) return _buildBlock(child: buildLeftPane(context));
     return _buildBlock(

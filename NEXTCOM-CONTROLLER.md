@@ -10,4 +10,6 @@ Versión inicial: **1.0.0**, producto nuevo independiente del cliente receptor *
 
 Los recientes y favoritos se conservan en el perfil local de Windows. No son un registro centralizado de auditoría ni una medición fiable de duración. Las credenciales no se envían a NextDesk. No se agregan cuentas ni servicios en este repositorio para esta edición.
 
+La versión de producto 1.0.0 mantiene el protocolo del motor 1.6.4 al anunciarse al servidor y al equipo remoto. Esto evita que los clientes instalados activen modos de pantalla o teclado de versiones antiguas por confundir ambas numeraciones.
+
 El motor y el código correspondiente se distribuyen bajo AGPL-3.0, conservando avisos y `LICENCE`. Fuente: https://github.com/nascazar/nextdesk-remote-client . La firma de código depende de un certificado configurado; esta compilación no añade una certificación de editor.

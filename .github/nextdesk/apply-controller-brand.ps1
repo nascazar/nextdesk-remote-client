@@ -31,6 +31,11 @@ foreach ($file in @('Cargo.toml','libs/portable/Cargo.toml','flutter/windows/run
 Replace-Controller 'flutter/windows/runner/main.cpp' 'L"NextDeskRemote"' 'L"NextcomRemoteController"'
 Replace-Controller 'libs/portable/src/main.rs' 'const APP_PREFIX: &str = "rustdesk";' 'const APP_PREFIX: &str = "nextcom-remote-controller";'
 Replace-Controller 'libs/portable/src/main.rs' 'RuntimeBroker_rustdesk.exe' 'RuntimeBroker_nextcom_controller.exe'
+# Product 1.0.0 must not advertise RustDesk protocol 1.0.0: receiving clients
+# select legacy display/keyboard behavior from this field. Preserve the engine
+# protocol used by our installed 1.6.4 clients while versioning the product separately.
+Replace-Controller 'src/client.rs' 'version: crate::VERSION.to_owned(),' 'version: "1.6.4".to_owned(),'
+Replace-Controller 'src/client.rs' 'version: crate::VERSION.to_string(),' 'version: "1.6.4".to_string(),'
 # Independent release series; do not bump or replace the customer client.
 foreach ($file in @('Cargo.toml','libs/portable/Cargo.toml')) {
     Replace-Controller $file 'version = "1.6.4"' 'version = "1.0.0"'

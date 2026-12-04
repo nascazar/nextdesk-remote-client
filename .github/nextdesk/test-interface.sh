@@ -4,6 +4,8 @@ set -euo pipefail
 repo="$PWD"
 test_dir="$(mktemp -d)"
 mkdir -p "$test_dir/lib/desktop/widgets" "$test_dir/assets" "$test_dir/test"
+cp flutter/lib/desktop/widgets/nextcom_controller_panel.dart "$test_dir/lib/desktop/widgets/"
+cp flutter/test/nextcom_controller_panel_test.dart "$test_dir/test/"
 cp flutter/lib/desktop/widgets/nextdesk_home_panel.dart "$test_dir/lib/desktop/widgets/"
 cp flutter/test/nextdesk_home_panel_test.dart "$test_dir/test/"
 cp .github/nextdesk/app_icon.png "$test_dir/assets/icon.png"
@@ -35,7 +37,7 @@ flutter:
 YAML
 cd "$test_dir"
 flutter pub get
-flutter analyze lib/desktop/widgets/nextdesk_home_panel.dart
-flutter test test/nextdesk_home_panel_test.dart
+flutter analyze lib/desktop/widgets/
+flutter test test/
 mkdir -p "$repo/artifacts/interface"
 cp test-output/*.png "$repo/artifacts/interface/"

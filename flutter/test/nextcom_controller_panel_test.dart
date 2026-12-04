@@ -38,11 +38,14 @@ void main() {
       await tester.pumpAndSettle();
       expect(tester.takeException(), isNull);
       if (size.width == 1100) {
+        await tester.runAsync(() async {
         final boundary = tester.renderObject<RenderRepaintBoundary>(find.byKey(const ValueKey('controller-capture')));
         final image = await boundary.toImage();
         final bytes = await image.toByteData(format: ui.ImageByteFormat.png);
         final folder = Directory('test-output')..createSync(recursive: true);
         File('${folder.path}/nextcom-controller.png').writeAsBytesSync(bytes!.buffer.asUint8List());
+        image.dispose();
+        });
       }
     }
     expect(connects, 3);

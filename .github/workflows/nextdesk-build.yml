@@ -236,7 +236,19 @@ jobs:
         shell: bash
         run: bash .github/patches/apply_flutter_3.44_source_patches.sh
 
+      - name: Typecheck complete controller integration
+        shell: pwsh
+        run: |
+          Push-Location flutter
+          try {
+            flutter pub get
+            if ($LASTEXITCODE -ne 0) { throw "Flutter dependencies failed" }
+            flutter analyze --no-fatal-infos --no-fatal-warnings lib/desktop/pages/connection_page.dart lib/desktop/pages/desktop_home_page.dart lib/desktop/widgets/nextcom_controller_panel.dart
+            if ($LASTEXITCODE -ne 0) { throw "Controller integration typecheck failed" }
+          } finally { Pop-Location }
+
       - name: Install Rust toolchain
+        # The complete Dart pages must typecheck before the expensive Rust build.
         uses: dtolnay/rust-toolchain@e97e2d8cc328f1b50210efc529dca0028893a2d9 # v1
         with:
           toolchain: ${{ env.SCITER_RUST_VERSION }}
@@ -246,6 +258,7 @@ jobs:
       - uses: Swatinem/rust-cache@e18b497796c12c097a38f9edb9d0641fb99eee32 # v2
         with:
           prefix-key: ${{ matrix.job.os }}
+          cache-on-failure: true
 
       - name: Setup vcpkg with Github Actions binary cache
         uses: lukka/run-vcpkg@b1a0dd252f06b9e25b3c022a9a03bd7a427fb6a2 # v11

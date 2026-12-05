@@ -656,6 +656,7 @@ pub async fn new_listener(postfix: &str) -> ResultType<Incoming> {
 }
 
 pub struct CheckIfRestart {
+    nextdesk_consent: String,
     stop_service: String,
     rendezvous_servers: Vec<String>,
     audio_input: String,
@@ -669,6 +670,7 @@ pub struct CheckIfRestart {
 impl CheckIfRestart {
     pub fn new() -> CheckIfRestart {
         CheckIfRestart {
+            nextdesk_consent: Config::get_option("nextdesk-network-consent-v1"),
             stop_service: Config::get_option("stop-service"),
             rendezvous_servers: Config::get_rendezvous_servers(),
             audio_input: Config::get_option("audio-input"),
@@ -689,7 +691,8 @@ impl Drop for CheckIfRestart {
         // and restarting mediator is safe even https proxy is not used.
         let allow_insecure_tls_fallback_changed = self.allow_insecure_tls_fallback
             != Config::get_option(config::keys::OPTION_ALLOW_INSECURE_TLS_FALLBACK);
-        if allow_insecure_tls_fallback_changed
+        if self.nextdesk_consent != Config::get_option("nextdesk-network-consent-v1")
+            || allow_insecure_tls_fallback_changed
             || self.stop_service != Config::get_option("stop-service")
             || self.rendezvous_servers != Config::get_rendezvous_servers()
             || self.ws != Config::get_option(OPTION_ALLOW_WEBSOCKET)

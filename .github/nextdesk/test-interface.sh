@@ -8,6 +8,8 @@ cp flutter/lib/desktop/widgets/nextcom_controller_panel.dart "$test_dir/lib/desk
 cp flutter/test/nextcom_controller_panel_test.dart "$test_dir/test/"
 cp flutter/lib/desktop/widgets/nextcom_unattended_access.dart "$test_dir/lib/desktop/widgets/"
 cp flutter/test/nextcom_unattended_access_test.dart "$test_dir/test/"
+cp flutter/lib/desktop/widgets/nextdesk_privacy_gate.dart "$test_dir/lib/desktop/widgets/"
+cp flutter/test/nextdesk_privacy_gate_test.dart "$test_dir/test/"
 cp flutter/lib/desktop/widgets/nextdesk_home_panel.dart "$test_dir/lib/desktop/widgets/"
 cp flutter/test/nextdesk_home_panel_test.dart "$test_dir/test/"
 cp .github/nextdesk/app_icon.png "$test_dir/assets/icon.png"

@@ -26,6 +26,7 @@ import 'package:window_manager/window_manager.dart';
 import 'package:window_size/window_size.dart' as window_size;
 import '../widgets/button.dart';
 import '../widgets/nextdesk_home_panel.dart';
+import '../widgets/nextdesk_privacy_gate.dart';
 import '../widgets/nextcom_controller_panel.dart';
 
 class DesktopHomePage extends StatefulWidget {
@@ -84,7 +85,13 @@ class _DesktopHomePageState extends State<DesktopHomePage>
 
   Widget _buildBlock({required Widget child}) {
     return buildRemoteBlock(
-        block: _block, mask: true, use: canBeBlocked, child: child);
+      block: _block, mask: true, use: canBeBlocked,
+      child: NextDeskPrivacyGate(
+        readConsent: () => bind.mainGetOption(key: NextDeskPrivacyGate.consentKey),
+        writeConsent: (value) => bind.mainSetOption(key: NextDeskPrivacyGate.consentKey, value: value),
+        child: child,
+      ),
+    );
   }
 
   Widget buildLeftPane(BuildContext context) {

@@ -17,7 +17,7 @@
 - MFA de GitHub y SignPath, alta de organización/proyecto y aprobador de cada firma.
 - Configuración de procedencia de GitHub Actions y restricciones de nombre/versión de cada PE en SignPath.
 - Revisión de licencias de todas las dependencias efectivamente compiladas. Los hashes no validan licencias.
-- Retención y canal de contacto definitivo de privacidad; validar el aviso de instalación antes de publicar MSI.
+- Confirmación operativa de la política de registros y atención de solicitudes; validar el aviso de instalación antes de publicar MSI.
 - Conexión en dos equipos autorizados, con contraseña y sin aceptación local, y persistencia tras reiniciar el receptor instalado. No se configura ningún equipo del cliente sin instrucción concreta.
 
 ## Integración de firma prevista

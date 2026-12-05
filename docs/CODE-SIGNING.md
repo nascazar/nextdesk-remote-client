@@ -24,7 +24,7 @@ El producto y versión de cada archivo propio deben coincidir con la edición de
 1. Completar la revisión de licencias y procedencia de todas las dependencias y binarios; el inventario de archivos no sustituye una auditoría de licencias.
 2. Verificar MFA y registrar los roles de autor, revisor y aprobador.
 3. Revisar los cambios respecto de la versión firmada de upstream RustDesk 1.4.9 y la evidencia de procedencia conservada en el expediente.
-4. Resolver las precisiones operativas pendientes de la [política de privacidad](PRIVACY.md), y validar la experiencia de instalación antes de distribuir MSI.
+4. Revisar y adoptar operativamente la [política de privacidad](PRIVACY.md), y validar la experiencia de instalación antes de distribuir MSI.
 5. Obtener aceptación del proyecto y configurar la integración GitHub/SignPath, restricciones de archivos y aprobación humana para cada firma. No usar un flujo que apruebe automáticamente.
 6. Verificar las firmas descargadas, sello de tiempo, hashes y procedencia antes de promover una versión estable.
 

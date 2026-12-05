@@ -21,7 +21,7 @@ El acceso desatendido es opcional: requiere configurar una contraseña permanent
 
 Puede dejar las conexiones deshabilitadas. Esta elección no borra sus equipos guardados ni contraseñas. Al retirar el consentimiento se bloquean nuevas conexiones y la recepción; finalice también cualquier sesión saliente que ya esté abierta.
 
-Política completa, licencias y código fuente: https://github.com/nascazar/nextdesk-remote-client (docs/PRIVACY.md). Esta edición candidata todavía no está aprobada ni firmada por SignPath Foundation.''';
+Política completa, licencias y código fuente: https://github.com/nascazar/nextdesk-remote-client/blob/codex/signpath-candidate/docs/PRIVACY.md. Esta edición candidata todavía no está aprobada ni firmada por SignPath Foundation.''';
 
   @override
   State<NextDeskPrivacyGate> createState() => _NextDeskPrivacyGateState();

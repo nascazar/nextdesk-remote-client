@@ -327,17 +327,6 @@ jobs:
           name: ${{ matrix.job.arch == 'aarch64' && 'topmostwindow-artifacts-ARM64' || 'topmostwindow-artifacts-x64' }}
           path: "./rustdesk"
 
-      - name: Inventory candidate and include policies
-        shell: pwsh
-        run: python .github/nextdesk/prepare-signpath-candidate.py rustdesk
-
-      - name: Upload unsigned
-        if: env.UPLOAD_ARTIFACT == 'true'
-        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
-        with:
-          name: ${{ env.PRODUCT_EXE }}-unsigned-windows-${{ matrix.job.arch }}
-          path: rustdesk
-
       - name: Sign rustdesk files
         if: env.UPLOAD_ARTIFACT == 'true' && env.SIGN_BASE_URL != '-2'
         shell: bash
@@ -362,6 +351,21 @@ jobs:
           if ((Get-Item -LiteralPath $source).Length -ne (Get-Item -LiteralPath $target).Length) {
             throw "The persistent NextDesk Remote launcher does not match the built executable"
           }
+
+      - name: Collect dependency license evidence
+        shell: pwsh
+        run: python .github/nextdesk/collect-license-evidence.py
+
+      - name: Inventory candidate and include policies
+        shell: pwsh
+        run: python .github/nextdesk/prepare-signpath-candidate.py rustdesk
+
+      - name: Upload unsigned
+        if: env.UPLOAD_ARTIFACT == 'true'
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: ${{ env.PRODUCT_EXE }}-unsigned-windows-${{ matrix.job.arch }}
+          path: rustdesk
 
       - name: Build self-extracted executable
         shell: bash
@@ -399,6 +403,13 @@ jobs:
         run: |
           BASE_URL=${{ env.SIGN_BASE_URL }} SECRET_KEY=${{ secrets.SIGN_SECRET_KEY }} python3 res/job.py sign_files ./SignOutput
 
+      - name: Attach policies, provenance and checksums
+        shell: pwsh
+        run: |
+          Copy-Item docs/CODE-SIGNING.md,docs/PRIVACY.md,docs/THIRD-PARTY.md,docs/SIGNPATH-READINESS.md,rustdesk/PACKAGE-SHA256.json SignOutput/
+          @("commit=${{ github.sha }}", "run=${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}", "status=unsigned-signpath-candidate") | Set-Content SignOutput/PROVENANCE.txt -Encoding utf8
+          Get-ChildItem SignOutput -File | ForEach-Object { "$((Get-FileHash $_.FullName -Algorithm SHA256).Hash.ToLower())  $($_.Name)" } | Set-Content SignOutput/SHA256SUMS.txt -Encoding ascii
+
       - name: Publish Release
         uses: softprops/action-gh-release@de2c0eb89ae2a093876385947365aca7b0e5f844 # v1
         if: env.UPLOAD_ARTIFACT == 'true'
@@ -414,6 +425,5 @@ jobs:
             Privacy policy: https://github.com/nascazar/nextdesk-remote-client/blob/${{ github.sha }}/docs/PRIVACY.md
             Source and build provenance: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
           files: |
-            ./SignOutput/${{ env.PRODUCT_EXE }}-*.msi
-            ./SignOutput/${{ env.PRODUCT_EXE }}-*.exe
+            ./SignOutput/*
 

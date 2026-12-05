@@ -580,7 +580,12 @@ impl Drop for CheckTestNatType {
     }
 }
 
+pub fn nextdesk_network_allowed() -> bool {
+    Config::get_option("nextdesk-network-consent-v1") == "accepted"
+}
+
 pub fn test_nat_type() {
+    if !nextdesk_network_allowed() { return; }
     test_ipv6_sync();
     use std::sync::atomic::{AtomicBool, Ordering};
     std::thread::spawn(move || {
@@ -601,6 +606,7 @@ pub fn test_nat_type() {
 
         let mut i = 0;
         loop {
+            if !nextdesk_network_allowed() { break; }
             match test_nat_type_() {
                 Ok(true) => break,
                 Err(err) => {
@@ -765,6 +771,7 @@ async fn test_rendezvous_server_() {
 }
 
 pub fn test_rendezvous_server() {
+    if !nextdesk_network_allowed() { return; }
     std::thread::spawn(test_rendezvous_server_);
 }
 

@@ -42,5 +42,6 @@ Copy-Item -LiteralPath ".github/nextdesk/app_icon.png" -Destination "flutter/ass
 Copy-Item -LiteralPath ".github/nextdesk/nextdesk_logo.png" -Destination "flutter/assets/logo.png" -Force
 Copy-Item -LiteralPath ".github/nextdesk/nextdesk_logo.png" -Destination "flutter/assets/logo_light.png" -Force
 Copy-Item -LiteralPath ".github/nextdesk/nextdesk_logo.png" -Destination "flutter/assets/logo_dark.png" -Force
+Replace-Required "flutter/windows/runner/Runner.rc" 'VALUE "CompanyName", "Purslane Tech Pte. Ltd."' 'VALUE "CompanyName", "Nextcom de Costa Rica S.A."'
 Write-Host "NextDesk branding and private server configuration applied."
 if ($Edition -eq 'controller') { & "$PSScriptRoot/apply-controller-brand.ps1" }

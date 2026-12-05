@@ -206,6 +206,9 @@ impl Client {
         ),
         (i32, String),
     )> {
+        if !crate::common::nextdesk_network_allowed() {
+            bail!("Habilite las conexiones en Privacidad y conexiones antes de conectarse por ID.");
+        }
         debug_assert!(peer == interface.get_id());
         interface.update_direct(None);
         interface.update_received(false);

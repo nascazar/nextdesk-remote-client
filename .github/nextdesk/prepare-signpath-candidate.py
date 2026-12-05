@@ -12,7 +12,10 @@ def inventory(root: Path):
         if not path.is_file():
             continue
         relative = path.relative_to(root).as_posix()
-        if any(name in relative.lower() for name in excluded):
+        # License declarations may mention an excluded product or its OSS binding.
+        # Reject executable/driver payloads, not the evidence documenting them.
+        executable = path.suffix.lower() in ('.dll', '.exe', '.sys', '.inf', '.cat', '.zip', '.bat')
+        if executable and any(name in relative.lower() for name in excluded):
             raise SystemExit(f'Excluded component in candidate: {relative}')
         rows.append({'path': relative, 'sha256': hashlib.sha256(path.read_bytes()).hexdigest(),
                      'bytes': path.stat().st_size})

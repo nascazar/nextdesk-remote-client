@@ -10,6 +10,8 @@ Asistencia remota para Windows desarrollada por Nextcom de Costa Rica S.A., basa
 
 [Versiones publicadas](https://github.com/nascazar/nextdesk-remote-client/releases). Las versiones `signpath-rc` son candidatas de evaluación, **sin firma ni aprobación de SignPath Foundation**. No reemplazan automáticamente la versión estable.
 
+**Estado de evaluación: [aclaraciones de licencia pendientes](docs/LICENSE-CLARIFICATIONS.md). Las candidatas se mantienen en borrador hasta resolverlas.**
+
 **[Code signing policy](docs/CODE-SIGNING.md)** · [Privacidad](docs/PRIVACY.md) · [Componentes y licencias](docs/THIRD-PARTY.md) · [Preparación para SignPath](docs/SIGNPATH-READINESS.md)
 
 La candidata requiere habilitar conexiones tras mostrar la política de privacidad. Excluye controladores opcionales de pantalla virtual e impresión remota y desactiva descubrimiento LAN y actualización automática. Conserva conexión por ID y acceso desatendido explícito. Se distribuye inicialmente portable; MSI pendiente de validar su aviso durante la instalación.

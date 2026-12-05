@@ -13,6 +13,8 @@
 
 ## Verificaciones externas pendientes
 
+Existe una [aclaración concreta de licencias](LICENSE-CLARIFICATIONS.md) pendiente para tres dependencias del motor. Las compilaciones correctas y los hashes verificados no cierran esa cuestión.
+
 - Aprobación de SignPath, reputación del proyecto y elegibilidad de la bifurcación.
 - MFA de GitHub y SignPath, alta de organización/proyecto y aprobador de cada firma.
 - Configuración de procedencia de GitHub Actions y restricciones de nombre/versión de cada PE en SignPath.

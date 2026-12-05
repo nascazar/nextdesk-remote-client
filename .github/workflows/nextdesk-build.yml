@@ -34,6 +34,7 @@ env:
   # for arm64 linux because official Dart SDK does not work
   FLUTTER_ELINUX_VERSION: "3.16.9"
   TAG_NAME: "${{ inputs.edition == 'controller' && 'nextcom-remote-controller-v1.2.0-signpath-rc1' || 'nextdesk-remote-v1.8.0-signpath-rc1' }}"
+  PRODUCT_NAME: "${{ inputs.edition == 'controller' && 'Nextcom Remote Controlador' || 'NextDesk Remote' }}"
   PRODUCT_EXE: "${{ inputs.edition == 'controller' && 'NextcomRemoteController' || 'NextDeskRemote' }}"
   VCPKG_BINARY_SOURCES: "clear;x-gha,readwrite"
   # vcpkg version: 2025.08.27
@@ -352,6 +353,10 @@ jobs:
             throw "The persistent NextDesk Remote launcher does not match the built executable"
           }
 
+      - name: Validate native project metadata
+        shell: pwsh
+        run: .github/nextdesk/validate-binary-metadata.ps1 -Folder rustdesk -Product "${{ env.PRODUCT_NAME }}" -Version "${{ env.VERSION }}" -Executable "${{ env.PRODUCT_EXE }}"
+
       - name: Collect dependency license evidence
         shell: pwsh
         run: python .github/nextdesk/collect-license-evidence.py
@@ -402,6 +407,10 @@ jobs:
         shell: bash
         run: |
           BASE_URL=${{ env.SIGN_BASE_URL }} SECRET_KEY=${{ secrets.SIGN_SECRET_KEY }} python3 res/job.py sign_files ./SignOutput
+
+      - name: Validate portable project metadata
+        shell: pwsh
+        run: .github/nextdesk/validate-binary-metadata.ps1 -Folder SignOutput -Product "${{ env.PRODUCT_NAME }}" -Version "${{ env.VERSION }}" -Executable "${{ env.PRODUCT_EXE }}"
 
       - name: Attach policies, provenance and checksums
         shell: pwsh

@@ -22,7 +22,7 @@ fn build_mac() {
     println!("cargo:rerun-if-changed={}", file);
 }
 
-#[cfg(all(windows, feature = "inline"))]
+#[cfg(all(windows, any(feature = "inline", feature = "flutter")))]
 fn build_manifest() {
     use std::io::Write;
     if std::env::var("PROFILE").unwrap() == "release" {
@@ -32,7 +32,13 @@ fn build_manifest() {
                 winapi::um::winnt::LANG_ENGLISH,
                 winapi::um::winnt::SUBLANG_ENGLISH_US,
             ))
-            .set_manifest_file("res/manifest.xml");
+            .set("ProductVersion", env!("CARGO_PKG_VERSION"))
+            .set("FileVersion", env!("CARGO_PKG_VERSION"));
+        #[cfg(feature = "inline")]
+        res.set_manifest_file("res/manifest.xml");
+        #[cfg(feature = "flutter")]
+        res.set("OriginalFilename", "librustdesk.dll")
+            .set_version_info(winres::VersionInfo::FILETYPE, 2);
         match res.compile() {
             Err(e) => {
                 write!(std::io::stderr(), "{}", e).unwrap();
@@ -80,7 +86,7 @@ fn install_android_deps() {
 fn main() {
     hbb_common::gen_version();
     install_android_deps();
-    #[cfg(all(windows, feature = "inline"))]
+    #[cfg(all(windows, any(feature = "inline", feature = "flutter")))]
     build_manifest();
     #[cfg(windows)]
     build_windows();

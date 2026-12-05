@@ -6,7 +6,7 @@ import sys
 
 
 def inventory(root: Path):
-    excluded = ('usbmmidd', 'printer_driver', 'rustdeskprinterdriver', 'sciter')
+    excluded = ('usbmmidd', 'printer_driver', 'rustdeskprinterdriver', 'sciter', 'flutter_gpu_texture_renderer')
     rows = []
     for path in sorted(root.rglob('*')):
         if not path.is_file():

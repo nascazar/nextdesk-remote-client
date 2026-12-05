@@ -10,7 +10,7 @@ output = root / 'license-evidence'
 output.mkdir(exist_ok=True)
 metadata = json.loads(subprocess.check_output([
     'cargo', 'metadata', '--locked', '--format-version', '1',
-    '--filter-platform', 'x86_64-pc-windows-msvc', '--features', 'flutter,hwcodec,vram'
+    '--filter-platform', 'x86_64-pc-windows-msvc', '--features', 'flutter,hwcodec'
 ]).decode('utf-8-sig'))
 rows = []
 for package in metadata['packages']:
@@ -39,3 +39,6 @@ for source in sorted(vcpkg.glob('*/copyright')):
 
 (output / 'cargo-declarations.json').write_text(json.dumps(rows, indent=2), encoding='utf-8')
 print(f'Collected {len(rows)} Cargo declarations and native dependency copyright files')
+
+for source in Path('.github/nextdesk/third-party').glob('*.txt'):
+    shutil.copyfile(source, output / source.name)

@@ -8,6 +8,7 @@ La interfaz usa Flutter y dependencias Dart; el motor usa dependencias Rust y bi
 
 - Amyuni `usbmmidd_v2`: no se incluye; no se acreditó una licencia OSI y fuente correspondiente.
 - Controlador de impresión remota y `printer_driver_adapter.dll`: no se incluyen mientras no se acredite su procedencia y licencia.
+- El plugin opcional `flutter_gpu_texture_renderer` no tiene una licencia acreditada (su archivo LICENSE contiene un texto provisional); se excluye junto con VRAM. Se conserva el renderizador `texture_rgba_renderer`, con licencia Apache-2.0. La compatibilidad por ID y la autenticación no cambian; puede variar el rendimiento gráfico.
 - Sciter: no se incluye; esta edición utiliza Flutter.
 
 Estas exclusiones no eliminan la conexión por ID ni la autenticación por contraseña permanente. La candidata no debe utilizarse para impresión remota ni depender de una pantalla virtual sintética para equipos sin monitor. Los controladores instalados anteriormente no se eliminan automáticamente ni se presentan como parte de la candidata.
